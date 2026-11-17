@@ -1,0 +1,98 @@
+# German translations for Virtual Desktop Reorder.
+# Copyright (C) 2026 Falco Kleinschmidt
+# This file is distributed under the same license as the Virtual Desktop Reorder package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Virtual Desktop Reorder 0.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-16 17:49+0100\n"
+"PO-Revision-Date: 2026-06-19 21:25+0100\n"
+"Last-Translator: Falco Kleinschmidt <fk@datenfalke.de>\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: package/contents/ui/KWinDesktops.qml:95
+msgid "KWin did not apply the new order"
+msgstr "KWin hat die neue Reihenfolge nicht übernommen"
+
+#: package/contents/ui/KWinDesktops.qml:133
+msgid "Empty order"
+msgstr "Leere Reihenfolge"
+
+#: package/contents/ui/main.qml:10
+msgid "Reorder Virtual Desktops"
+msgstr "Arbeitsflächen umsortieren"
+
+#: package/contents/ui/main.qml:11
+msgid "%1 virtual desktop – click to reorder"
+msgid_plural "%1 virtual desktops – click to reorder"
+msgstr[0] "%1 Arbeitsfläche – zum Umsortieren klicken"
+msgstr[1] "%1 Arbeitsflächen – zum Umsortieren klicken"
+
+#: package/contents/ui/ReorderView.qml:44
+#: package/contents/ui/ReorderView.qml:64
+msgid "Desktop %1"
+msgstr "Desktop %1"
+
+#: package/contents/ui/ReorderView.qml:134
+msgid "Applying…"
+msgstr "Wende an …"
+
+#: package/contents/ui/ReorderView.qml:167
+msgid "Order applied live."
+msgstr "Reihenfolge live übernommen."
+
+#: package/contents/ui/ReorderView.qml:170
+msgid "Error: %1"
+msgstr "Fehler: %1"
+
+#: package/contents/ui/ReorderView.qml:186
+msgid "Virtual Desktops"
+msgstr "Arbeitsflächen"
+
+#: package/contents/ui/ReorderView.qml:197
+msgid "Add virtual desktop (Ctrl+N)"
+msgstr "Arbeitsfläche hinzufügen (Strg+N)"
+
+#: package/contents/ui/ReorderView.qml:211
+msgid "Pinned — the popup stays open"
+msgstr "Angepinnt – das Popup bleibt offen"
+
+#: package/contents/ui/ReorderView.qml:211
+msgid "Pin to keep the popup open"
+msgstr "Anpinnen, damit das Popup offen bleibt"
+
+#: package/contents/ui/ReorderView.qml:219
+msgid ""
+"Drag or Ctrl+↑/↓ to reorder · double-click or Enter to switch · F2 to rename"
+msgstr ""
+"Ziehen oder Strg+↑/↓ zum Sortieren · Doppelklick oder Enter zum Wechseln · "
+"F2 zum Umbenennen"
+
+#: package/contents/ui/ReorderView.qml:230
+msgid "The desktops changed externally — please reset."
+msgstr "Die Desktops haben sich extern geändert – bitte zurücksetzen."
+
+#: package/contents/ui/ReorderView.qml:399
+msgctxt "Marks the currently active virtual desktop"
+msgid "(current)"
+msgstr "(aktuell)"
+
+#: package/contents/ui/ReorderView.qml:413
+msgid "Rename (F2)"
+msgstr "Umbenennen (F2)"
+
+#: package/contents/ui/ReorderView.qml:438
+msgctxt "@action:button"
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: package/contents/ui/ReorderView.qml:447
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Anwenden"

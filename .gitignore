@@ -1,0 +1,18 @@
+# Qt/QML compiled cache
+*.qmlc
+*.jsc
+
+# Editor / IDE
+*.swp
+*~
+.idea/
+.vscode/
+*.kate-swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local scratch
+/tmp/
+*.bak

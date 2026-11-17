@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Id": "de.datenfalke.sharedgeometry",
+        "Name": "Shared Window Geometry",
+        "Name[de]": "Geteilte Fenster: gleiche Geometrie",
+        "Description": "Windows on several virtual desktops keep the same position and size on every desktop",
+        "Description[de]": "Fenster auf mehreren Arbeitsflächen behalten überall dieselbe Position und Größe",
+        "Icon": "virtual-desktops",
+        "Authors": [
+            { "Name": "Falco Kleinschmidt", "Email": "fk@datenfalke.de" }
+        ],
+        "License": "GPL-3.0-or-later",
+        "Version": "0.1.0"
+    },
+    "KPackageStructure": "KWin/Script",
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

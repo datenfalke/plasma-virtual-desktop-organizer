@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Id": "de.datenfalke.desktopreorder",
+        "Name": "Virtual Desktop Reorder",
+        "Name[de]": "Arbeitsflächen umsortieren",
+        "Description": "Reorder virtual desktops by drag and drop, live and without logging out",
+        "Description[de]": "Reihenfolge der virtuellen Arbeitsflächen per Drag & Drop ändern – live, ohne Abmelden",
+        "Icon": "virtual-desktops",
+        "Authors": [
+            { "Name": "Falco Kleinschmidt", "Email": "fk@datenfalke.de" }
+        ],
+        "Category": "Windows and Tasks",
+        "License": "GPL-3.0-or-later",
+        "Version": "0.6.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
