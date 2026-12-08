@@ -18,6 +18,7 @@ Item {
     property bool dirty: false        // ungespeicherte Drags vorhanden
     property bool conflict: false     // externe Aenderung der Desktop-Anzahl
     property int editIndex: -1        // Zeile, deren Name gerade bearbeitet wird
+    readonly property int maxDesktops: 25  // fest in KWin (VirtualDesktopManager::maximum), createDesktop ignoriert mehr stumm
     property int pendingNewAfter: -1  // Anzahl vor createDesktop -> neuen Desktop dann umbenennen
 
     ListModel { id: localModel }
@@ -59,7 +60,7 @@ Item {
     }
 
     function addDesktop() {
-        if (dirty) return
+        if (dirty || localModel.count >= maxDesktops) return
         pendingNewAfter = localModel.count
         logic.createDesktop(localModel.count, i18n("Desktop %1", localModel.count + 1))
     }
@@ -191,7 +192,7 @@ Item {
             PlasmaComponents.ToolButton {
                 id: addButton
                 icon.name: "list-add"
-                enabled: !view.dirty
+                enabled: !view.dirty && localModel.count < view.maxDesktops
                 onClicked: view.addDesktop()
                 display: PlasmaComponents.AbstractButton.IconOnly
                 text: i18n("Add virtual desktop (Ctrl+N)")
