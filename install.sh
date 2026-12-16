@@ -14,13 +14,23 @@ else
     kpackagetool6 -t Plasma/Applet -i "$PKG"
 fi
 
-# KWin-Skript: geteilte Fenster behalten auf allen Arbeitsflächen dieselbe Geometrie.
-KS="de.datenfalke.sharedgeometry"
-kpackagetool6 -t KWin/Script -u "$DIR/kwin-script" 2>/dev/null || kpackagetool6 -t KWin/Script -i "$DIR/kwin-script"
-kwriteconfig6 --file kwinrc --group Plugins --key "${KS}Enabled" true
+# KWin-Skript: festes Fensterraster (Schalter und Einstellungen im Widget, anfangs aus).
 Q=qdbus; command -v qdbus >/dev/null 2>&1 || Q=qdbus6
+KS="de.datenfalke.fixedtiles"
+kpackagetool6 -t KWin/Script -u "$DIR/kwin-fixedtiles" >/dev/null 2>&1 || kpackagetool6 -t KWin/Script -i "$DIR/kwin-fixedtiles"
 $Q org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$KS" >/dev/null 2>&1 || true
-$Q org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+
+# Vorgänger: eigenständiges Script fixed-tiles ablösen. War es an, bleibt das Raster an.
+if kpackagetool6 -t KWin/Script -s fixed-tiles >/dev/null 2>&1; then
+    echo "Ersetze das KWin-Script fixed-tiles durch de.datenfalke.fixedtiles ..."
+    if [ "$(kreadconfig6 --file kwinrc --group Plugins --key fixed-tilesEnabled --default true)" = true ]; then
+        kwriteconfig6 --file kwinrc --group Plugins --key "${KS}Enabled" true
+    fi
+    kwriteconfig6 --file kwinrc --group Plugins --key fixed-tilesEnabled --delete
+    $Q org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript fixed-tiles >/dev/null 2>&1 || true
+    kpackagetool6 -t KWin/Script -r fixed-tiles >/dev/null
+fi
+$Q org.kde.KWin /Scripting org.kde.kwin.Scripting.start >/dev/null 2>&1 || true
 
 echo "Starte plasmashell neu ..."
 # Unter systemd über den Dienst neu starten: ein aus dieser Shell gestartetes plasmashell

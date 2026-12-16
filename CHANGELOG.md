@@ -3,6 +3,28 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.7.0] – 2026-12-16
+
+### Added
+- **Fixed window tiles** (KWin script `de.datenfalke.fixedtiles`, `kwin-fixedtiles/`,
+  installed by `install.sh`, off by default): two fixed tiles per monitor, the same on
+  every virtual desktop; every window sits in exactly one tile. Switch in the popup,
+  settings page in the widget (split per monitor, start tile per program, floating
+  windows), stored in `kwinrc [Script-de.datenfalke.fixedtiles]`. Replaces the standalone
+  script `fixed-tiles`, which `install.sh` disables and removes (its on/off state and
+  shortcuts carry over).
+
+### Removed
+- **KWin script `de.datenfalke.sharedgeometry`** — the fixed tiles cover its job.
+  Already installed copies are left alone; remove with
+  `kpackagetool6 -t KWin/Script -r de.datenfalke.sharedgeometry`.
+
+### Fixed
+- **＋ did nothing at 25 desktops.** KWin's hard limit is 25 and it silently ignores
+  more; the button and Ctrl+N are now disabled at the limit.
+- `install.sh` restarts plasmashell through `plasma-plasmashell.service` when it runs,
+  so apps launched from the panel don't inherit the installer's environment.
+
 ## [0.6.0] – 2026-11-17
 
 ### Added

@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Id": "de.datenfalke.fixedtiles",
+        "Name": "Fixed Window Tiles",
+        "Name[de]": "Festes Fensterraster",
+        "Description": "Fixed tiles per monitor, the same on every virtual desktop; every window sits in exactly one tile. Set up in the Virtual Desktop Reorder widget.",
+        "Description[de]": "Feste Kacheln pro Monitor, gleich auf allen Arbeitsflächen; jedes Fenster sitzt in genau einer Kachel. Einstellungen im Widget „Arbeitsflächen umsortieren“.",
+        "Icon": "view-grid",
+        "Authors": [
+            { "Name": "Falco Kleinschmidt", "Email": "fk@datenfalke.de" }
+        ],
+        "License": "GPL-3.0-or-later",
+        "Version": "2.0.0"
+    },
+    "KPackageStructure": "KWin/Script",
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

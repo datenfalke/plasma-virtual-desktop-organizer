@@ -19,6 +19,11 @@ PlasmoidItem {
     // Wird von beiden Repräsentationen genutzt.
     KWinDesktops { id: kwinLogic }
 
+    // Die Einstellungsseite (ConfigTiles.qml) uebergibt die Raster-Config ueber die
+    // Widget-Config; der Dialog speichert sie, hier geht sie nach kwinrc ans KWin-Script.
+    readonly property string tilesConfig: Plasmoid.configuration.tilesConfig
+    onTilesConfigChanged: if (tilesConfig !== "") kwinLogic.writeTilesConfig(tilesConfig)
+
     preferredRepresentation: compactRepresentation
 
     compactRepresentation: MouseArea {

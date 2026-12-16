@@ -7,7 +7,8 @@ Guidance for Claude Code (and humans) working in this repository.
 A KDE Plasma 6 plasmoid that reorders virtual desktops by drag & drop **live, without
 logging out**, keeping windows on their desktops. Also: double-click a desktop to
 switch to it, add and rename desktops, a pin button to keep the popup open, and the
-name of the current desktop next to the icon in the panel.
+name of the current desktop next to the icon in the panel, and an optional fixed window
+grid (KWin script `kwin-fixedtiles/`, switched and set up from the widget).
 
 Target environment: Plasma 6 (developed on 6.7), Qt6/QML, KF6, Wayland (X11 works
 too). Single-user widget; no build system — it's QML loaded by plasmashell.
@@ -47,17 +48,26 @@ Switching, adding and renaming go through `vdmCall` → `qdbus … VirtualDeskto
   (for the pin button).
 - `package/contents/ui/KWinDesktops.qml` — reads desktops via
   `TaskManager.VirtualDesktopInfo` (names) + KWin DBus (order); `applyOrder(targetIds)`,
-  `switchTo(id)`, `createDesktop(pos, name)`, `renameDesktop(id, name)`, `currentName`; holds the
+  `switchTo(id)`, `createDesktop(pos, name)`, `renameDesktop(id, name)`, `currentName`,
+  fixed tiles `tilesInstalled`/`tilesEnabled`/`setTilesEnabled`/`writeTilesConfig`; holds the
   KWin `scriptCore` and `buildApplyCommand`. Uses `Plasma5Support.DataSource`
   (engine `executable`) to run shell commands.
 - `package/contents/ui/ReorderView.qml` — the UI: drag-&-drop `ListView`, Apply/Reset,
   pin button, double-click-to-switch, add (+ / Ctrl+N), inline rename (F2),
-  current-desktop highlight, reactive rebuild.
-- `kwin-script/` — separate, always-running KWin script (`de.datenfalke.sharedgeometry`):
-  windows on several/all desktops keep one geometry everywhere. Needed because KWin 6.4+
-  keeps tile layouts per desktop (`[Tiling][<desktop>][<output>]` in kwinrc), so a tiled
-  shared window jumps on desktop switch. It undoes geometry changes that arrive within
-  300 ms after `currentDesktopChanged` (KWin applies the tile synchronously).
+  current-desktop highlight, reactive rebuild, fixed-tiles switch + settings button.
+- `package/contents/ui/ConfigTiles.qml` — settings page for the fixed tiles (`config/config.qml`
+  lists it). Reads `kwinrc [Script-de.datenfalke.fixedtiles] Config` (JSON) itself, but saves
+  only via `cfg_tilesConfig` (widget config, `config/main.xml`); `main.qml` passes changes to
+  `KWinDesktops.writeTilesConfig` (kwinrc + reload). Never run the write from the page: on OK the
+  dialog destroys the page at once, and the running command with it.
+- `kwin-fixedtiles/` — KWin script `de.datenfalke.fixedtiles`: two fixed tiles per monitor, the
+  same on every desktop; every window sits in one tile. Off by default; switched in the popup
+  (`[Plugins] de.datenfalke.fixedtilesEnabled` + `Scripting.start` / `unloadScript`). Reads its
+  config with `readConfig("Config")` on (re)load. Shortcut action names `FixedTiles*` are kept
+  from its predecessor `fixed-tiles` (which `install.sh` migrates and removes).
+- (Removed in 0.7.0: `kwin-script/`, KWin script `de.datenfalke.sharedgeometry`, which kept
+  windows on several desktops at one geometry because KWin 6.4+ keeps tile layouts per desktop.
+  The fixed tiles cover that; it's in the git history if KWin's own tiling needs it again.)
 - `reorder.sh` — standalone CLI with the same core (`--swap` / `--move` / `--order`).
 - `install.sh` — install/upgrade via `kpackagetool6` + restart plasmashell.
 - `po/` — translation sources; `icon.svg` — project icon; `screenshots/` — README images.
@@ -123,6 +133,10 @@ qdbus --literal org.kde.KWin /VirtualDesktopManager org.kde.KWin.VirtualDesktopM
   blocked the GUI ~12 s (blank list, timers starved). Use `rebuildDebounce`, which
   also skips while a name is being edited. In `plasmawindowed` the window often isn't
   active, so the inline rename field loses focus and commits at once — test-only.
+- **KWin scripts and config:** `readConfig()` sees new kwinrc values after `unloadScript` +
+  `start` (no `reconfigure` needed); `start()` re-reads `[Plugins]` and loads enabled scripts that
+  aren't running, and never loads disabled ones. There is no `writeConfig` and no `i18n` in KWin
+  JS scripts (shortcut descriptions are English).
 - **`reconfigure` is useless for reordering** — it won't re-apply desktop order live and
   won't rewrite the `[Desktops]` block. Don't go down the kwinrc-rewrite path.
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-16 17:49+0100\n"
+"POT-Creation-Date: 2026-12-16 10:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,81 +18,202 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: package/contents/ui/KWinDesktops.qml:95
+#: package/contents/ui/ConfigTiles.qml:56
+msgctxt "monitor connector, maker and model"
+msgid "%1 (%2)"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:65
+msgid "%1 (not connected)"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:108
+msgid ""
+"Every monitor gets two fixed tiles, the same on every virtual desktop. Each "
+"window sits in exactly one tile; drag it into another tile to move it there. "
+"Switch the fixed tiles on or off in the widget's popup."
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:113
+msgid "Monitors"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:130
+msgid "Side by side"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:131
+msgid "Stacked"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:132
+msgid "No tiles"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:146
+msgctxt "split between the first and second tile in percent"
+msgid "%1 : %2"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:151
+msgid ""
+"Size of the left (or top) tile and the right (or bottom) tile, in percent"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:160
+msgid "Start Tiles"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:167
+msgid ""
+"New windows of a program open in its tile; all other windows open in the "
+"first tile of the monitor they appear on. The program is matched by a part "
+"of its window class, e.g. konsole. After you move a window by hand, the "
+"program opens there until the tiles are reloaded."
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:181
+msgid "Window class"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:197
+msgid "Tile 1 (left or top)"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:197
+msgid "Tile 2 (right or bottom)"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:207
+msgid "Remove"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:221
+msgid "Add Start Tile"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:231
+msgid "Floating Windows"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:235
+msgid "Window classes:"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:244
+msgid "Window titles:"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:259
+msgid ""
+"Matching windows are not tiled. Regular expressions, case-insensitive, e.g. "
+"keepassxc|spectacle. Dialogs, popups and KWin's own windows are never tiled."
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:260
+msgid "Invalid regular expression — the default is used instead."
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:265
+msgid "Usage"
+msgstr ""
+
+#: package/contents/ui/ConfigTiles.qml:272
+msgid ""
+"Meta+Left / Meta+Right: move the window to the previous or next tile. "
+"Meta+Up / Meta+Down: switch between the windows in a tile. Meta+F: float the "
+"window or snap it back. Dragging a window's inner edge moves the split until "
+"the tiles are reloaded. Change the shortcuts in System Settings under "
+"Shortcuts → KWin."
+msgstr ""
+
+#: package/contents/ui/KWinDesktops.qml:100
 msgid "KWin did not apply the new order"
 msgstr ""
 
-#: package/contents/ui/KWinDesktops.qml:133
+#: package/contents/ui/KWinDesktops.qml:138
 msgid "Empty order"
 msgstr ""
 
-#: package/contents/ui/main.qml:10
+#: package/contents/ui/main.qml:13
 msgid "Reorder Virtual Desktops"
 msgstr ""
 
-#: package/contents/ui/main.qml:11
+#: package/contents/ui/main.qml:14
 msgid "%1 virtual desktop – click to reorder"
 msgid_plural "%1 virtual desktops – click to reorder"
 msgstr[0] ""
 msgstr[1] ""
 
-#: package/contents/ui/ReorderView.qml:44
-#: package/contents/ui/ReorderView.qml:64
+#: package/contents/ui/ReorderView.qml:46
+#: package/contents/ui/ReorderView.qml:66
 msgid "Desktop %1"
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:134
+#: package/contents/ui/ReorderView.qml:136
 msgid "Applying…"
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:167
+#: package/contents/ui/ReorderView.qml:170
 msgid "Order applied live."
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:170
+#: package/contents/ui/ReorderView.qml:173
 msgid "Error: %1"
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:186
+#: package/contents/ui/ReorderView.qml:189
 msgid "Virtual Desktops"
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:197
+#: package/contents/ui/ReorderView.qml:200
 msgid "Add virtual desktop (Ctrl+N)"
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:211
+#: package/contents/ui/ReorderView.qml:214
 msgid "Pinned — the popup stays open"
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:211
+#: package/contents/ui/ReorderView.qml:214
 msgid "Pin to keep the popup open"
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:219
+#: package/contents/ui/ReorderView.qml:222
 msgid ""
 "Drag or Ctrl+↑/↓ to reorder · double-click or Enter to switch · F2 to rename"
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:230
+#: package/contents/ui/ReorderView.qml:233
 msgid "The desktops changed externally — please reset."
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:399
+#: package/contents/ui/ReorderView.qml:402
 msgctxt "Marks the currently active virtual desktop"
 msgid "(current)"
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:413
+#: package/contents/ui/ReorderView.qml:416
 msgid "Rename (F2)"
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:438
+#: package/contents/ui/ReorderView.qml:444
+msgid "Fixed window tiles"
+msgstr ""
+
+#: package/contents/ui/ReorderView.qml:453
+msgid "Set up fixed tiles…"
+msgstr ""
+
+#: package/contents/ui/ReorderView.qml:466
 msgctxt "@action:button"
 msgid "Reset"
 msgstr ""
 
-#: package/contents/ui/ReorderView.qml:447
+#: package/contents/ui/ReorderView.qml:475
 msgctxt "@action:button"
 msgid "Apply"
+msgstr ""
+
+#: package/contents/config/config.qml:6
+msgid "Fixed Tiles"
 msgstr ""

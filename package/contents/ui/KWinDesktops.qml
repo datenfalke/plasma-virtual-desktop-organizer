@@ -63,7 +63,7 @@ Item {
         target: vdi
         function onDesktopIdsChanged() { kd.refreshOrder() }
     }
-    Component.onCompleted: refreshOrder()
+    Component.onCompleted: { refreshOrder(); refreshTiles() }
 
     // [{id, name}] in KWin-Reihenfolge; von KWin noch nicht gemeldete Desktops ans Ende.
     function readDesktops() {
@@ -175,5 +175,50 @@ print("VDRAPPLY: done");
 
     function renameDesktop(desktopId, name) {
         if (desktopId) vdmCall("setDesktopName " + shellQuote(desktopId) + " " + shellQuote(name))
+    }
+
+    // ---------- Festes Fensterraster (KWin-Script de.datenfalke.fixedtiles) ----------
+    readonly property string tilesId: "de.datenfalke.fixedtiles"
+    property bool tilesInstalled: false   // von install.sh installiert? sonst kein Schalter
+    property bool tilesEnabled: false
+
+    // Jeder Befehl endet mit dem Lesen des Zustands -> Schalter zeigt, was wirklich gilt.
+    readonly property string tilesStateCmd:
+        'kpackagetool6 -t KWin/Script -s ' + tilesId + ' >/dev/null 2>&1 && echo installed; '
+        + 'kreadconfig6 --file kwinrc --group Plugins --key ' + tilesId + 'Enabled --default false'
+
+    Plasma5Support.DataSource {
+        id: tilesExec
+        engine: "executable"
+        connectedSources: []
+        onNewData: (sourceName, data) => {
+            tilesExec.disconnectSource(sourceName)
+            const out = ("" + data["stdout"]).split("\n")
+            kd.tilesInstalled = out.indexOf("installed") >= 0
+            kd.tilesEnabled = out.indexOf("true") >= 0
+        }
+        function run(cmd) { connectSource(cmd + '; ' + kd.tilesStateCmd + ' # ' + Date.now()) }
+    }
+
+    function refreshTiles() { tilesExec.run("true") }
+
+    // start() laedt alle eingeschalteten Scripts, die noch nicht laufen (liest [Plugins] neu).
+    // Aus: Fenster bleiben, wo sie sind.
+    function setTilesEnabled(on) {
+        tilesEnabled = on   // vorlaeufig; scheitert es, setzt das Lesen am Ende zurueck
+        tilesExec.run(qdbusPrefix
+            + 'kwriteconfig6 --file kwinrc --group Plugins --key ' + tilesId + 'Enabled ' + (on ? 'true' : 'false') + '; '
+            + (on ? '$Q org.kde.KWin /Scripting org.kde.kwin.Scripting.start'
+                  : '$Q org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript ' + tilesId)
+            + ' >/dev/null 2>&1')
+    }
+
+    // Raster-Config (JSON von ConfigTiles.qml) nach kwinrc und Script neu laden;
+    // start() laedt es nur, wenn es eingeschaltet ist.
+    function writeTilesConfig(json) {
+        tilesExec.run(qdbusPrefix
+            + 'kwriteconfig6 --file kwinrc --group Script-' + tilesId + ' --key Config ' + shellQuote(json) + '; '
+            + '$Q org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript ' + tilesId + ' >/dev/null 2>&1; '
+            + '$Q org.kde.KWin /Scripting org.kde.kwin.Scripting.start >/dev/null 2>&1')
     }
 }

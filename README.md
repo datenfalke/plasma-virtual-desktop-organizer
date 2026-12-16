@@ -24,6 +24,9 @@ The panel button shows the name of the current desktop:
 - **Current desktop in the panel** — the panel button shows the name of the current
   desktop next to the icon.
 - **Pin the popup** — keep the popup open while you rearrange.
+- **Fixed window tiles (optional)** — two fixed tiles per monitor, the same on every
+  virtual desktop; every window sits in exactly one tile. Switch it on in the popup,
+  set it up in the widget's settings. Runs as a KWin script installed by `install.sh`.
 - **Reactive** — the list updates automatically when desktops are added, removed or
   renamed elsewhere (e.g. in System Settings).
 - **Localized** — English and German UI (`ki18n`); more translations welcome.
@@ -82,6 +85,12 @@ Click the panel icon to open the list of desktops.
 - **Rename:** the rename button on a row (or F2) edits the name inline; Enter saves,
   Esc cancels, clicking elsewhere saves.
 - **Pin:** the pin button (top-right) keeps the popup open when it loses focus.
+- **Fixed window tiles:** the switch at the bottom turns them on or off; the gear button
+  next to it opens the settings (split per monitor, start tile per program, windows
+  that stay floating). Drag a window into a tile to move it there. Meta+←/→ moves the
+  active window to the previous/next tile, Meta+↑/↓ cycles through the windows in a
+  tile, Meta+F floats a window or snaps it back (*System Settings → Shortcuts → KWin*).
+  The settings live in `kwinrc` under `[Script-de.datenfalke.fixedtiles]`.
 
 ### Keyboard
 
@@ -147,9 +156,12 @@ package/                      the plasmoid
     ├── ui/
     │   ├── main.qml          PlasmoidItem: compact + full representation
     │   ├── KWinDesktops.qml  read (VDI + KWin order) + apply/switch/add/rename
-    │   └── ReorderView.qml   drag-&-drop list, buttons, pin, double-click
+    │   ├── ReorderView.qml   drag-&-drop list, buttons, pin, double-click, tiles switch
+    │   └── ConfigTiles.qml   settings page for the fixed window tiles
+    ├── config/               settings dialog pages (config.qml) + widget config (main.xml)
     └── locale/…/LC_MESSAGES/ compiled translations (.mo)
 po/                           translation sources (.pot template + per-language .po)
+kwin-fixedtiles/              KWin script: fixed window tiles (switch + settings in the widget)
 install.sh                    install/update + restart plasmashell
 reorder.sh                    CLI for live reorder (same core as the widget)
 screenshots/                  README images

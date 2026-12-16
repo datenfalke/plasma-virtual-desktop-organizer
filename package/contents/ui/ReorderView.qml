@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
+import org.kde.plasma.plasmoid
 
 Item {
     id: view
@@ -151,6 +152,7 @@ Item {
         function onExpandedChanged() {
             if (!view.plasmoidItem.expanded) return
             view.logic.refreshOrder()   // externe Umsortierung kommt ohne Signal -> onOrderChanged
+            view.logic.refreshTiles()   // Schalter koennte in den Systemeinstellungen geaendert worden sein
             view.focusList()
         }
     }
@@ -429,6 +431,31 @@ Item {
             wrapMode: Text.WordWrap
             opacity: 0.85
             text: ""
+        }
+
+        // Festes Fensterraster (KWin-Script, nur wenn installiert)
+        RowLayout {
+            visible: view.logic.tilesInstalled
+            Layout.fillWidth: true
+            spacing: Kirigami.Units.smallSpacing
+
+            PlasmaComponents.Switch {
+                Layout.fillWidth: true
+                text: i18n("Fixed window tiles")
+                checked: view.logic.tilesEnabled
+                onToggled: view.logic.setTilesEnabled(checked)
+            }
+
+            PlasmaComponents.ToolButton {
+                id: tilesConfigButton
+                icon.name: "configure"
+                display: PlasmaComponents.AbstractButton.IconOnly
+                text: i18n("Set up fixed tiles…")
+                onClicked: Plasmoid.internalAction("configure").trigger()
+                QQC2.ToolTip.text: tilesConfigButton.text
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+            }
         }
 
         RowLayout {
